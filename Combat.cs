@@ -18,11 +18,11 @@ public static class Combat
     public static string PlayerAttacks(Player player, Monster monster)
     {
         int damage = Damage(player.Attack, monster.Armor);
-        monster.TakeDamage(damage);
-        player.AddGold(monster.Reward);
-
-        if (!monster.IsAlive)
-            return "Вы убили: " + monster.Name + ". Награда: " + monster.Reward + " зол.";
+ if (!monster.IsAlive)
+{
+    player.AddGold(monster.Reward);
+    return "Вы убили: " + monster.Name + ". Награда: " + monster.Reward + " зол.";
+}
 
         return "Вы ударили: " + monster.Name + " (-" + damage + "), у него осталось " + monster.Health + " HP.";
     }

@@ -68,25 +68,25 @@ public class Game
 
     // Ход монстров: игрока бьёт каждый живой монстр, который стоит вплотную к нему.
     // Возвращает сообщения об ударах; если никто не ударил — пустую строку.
-    private string MonstersTurn()
+   private string MonstersTurn()
+{
+    string message = "";
+
+    for (int i = 0; i < Monsters.Length; i++)
     {
-        string message = "";
+        Monster monster = Monsters[i];
+        if (!monster.IsAlive)
+            continue;
+        if (!IsNextToPlayer(monster))
+            continue;
 
-        for (int i = 0; i < Monsters.Length; i++)
-        {
-            Monster monster = Monsters[i];
-            if (!monster.IsAlive)
-    continue;
-            if (!IsNextToPlayer(monster))
-                continue;
-
-            if (message != "")
-                message += " ";
-            message += Combat.MonsterAttacks(monster, Player);
-        }
-
-        return message;
+        if (message != "")
+            message += " ";
+        message += Combat.MonsterAttacks(monster, Player);
     }
+
+    return message;
+}
 
     // Монстр стоит вплотную к игроку: на соседней клетке сверху, снизу, слева или справа (не по диагонали).
     private bool IsNextToPlayer(Monster monster)
